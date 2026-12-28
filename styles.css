@@ -1,0 +1,300 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #030612;
+  color: #fff6e4;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 72% 48% at 50% 62%, rgba(212, 148, 56, 0.14), transparent 68%),
+    radial-gradient(ellipse 56% 36% at 50% 22%, rgba(72, 138, 224, 0.15), transparent 72%),
+    linear-gradient(180deg, #030612 0%, #060b20 55%, #080f26 100%);
+}
+
+#bg-canvas,
+#glow-canvas,
+#bouquet-canvas,
+#fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#bg-canvas {
+  z-index: 1;
+  pointer-events: none;
+}
+
+#glow-canvas {
+  z-index: 2;
+  pointer-events: none;
+  filter: blur(24px) saturate(1.55);
+  opacity: 0.44;
+  mix-blend-mode: screen;
+}
+
+#bouquet-canvas {
+  z-index: 3;
+  touch-action: none;
+  cursor: grab;
+}
+
+#bouquet-canvas:active {
+  cursor: grabbing;
+}
+
+#fx-canvas {
+  z-index: 4;
+  pointer-events: none;
+}
+
+.dedication {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 14px)
+    18px
+    18px;
+  text-align: center;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(3, 6, 18, 0.86) 0%, rgba(3, 6, 18, 0.42) 66%, transparent 100%);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.dedication.is-hidden {
+  opacity: 0;
+  transform: translateY(-14px);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #f8d98c;
+  text-shadow: 0 0 12px rgba(248, 217, 140, 0.45);
+}
+
+.quote {
+  max-width: 580px;
+  margin: 0 auto;
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(20px, 5vw, 31px);
+  line-height: 1.18;
+  letter-spacing: 0.01em;
+  color: #fff6e4;
+  text-shadow:
+    0 2px 20px rgba(250, 206, 114, 0.34),
+    0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+.hint {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: rgba(196, 214, 240, 0.74);
+  transition: opacity 0.6s ease;
+}
+
+.hint.is-dim {
+  opacity: 0.26;
+}
+
+.code-hud {
+  position: absolute;
+  left: max(14px, env(safe-area-inset-left, 0px));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 74px);
+  z-index: 5;
+  pointer-events: none;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, Menlo, monospace;
+  font-size: 10.5px;
+  line-height: 1.45;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
+}
+
+.hud-name {
+  color: rgba(252, 232, 182, 0.9);
+  letter-spacing: 0.04em;
+}
+
+.hud-meta {
+  color: rgba(154, 174, 208, 0.76);
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  position: absolute;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  transform: translateX(-50%);
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 20px);
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(10, 15, 34, 0.72);
+  border: 1px solid rgba(248, 217, 140, 0.24);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+.pill {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(252, 244, 224, 0.9);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  padding: 9px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
+}
+
+.pill:hover {
+  background: rgba(248, 217, 140, 0.12);
+}
+
+.pill:active {
+  transform: scale(0.95);
+}
+
+.pill:focus-visible {
+  outline: 2px solid #f8d98c;
+  outline-offset: 2px;
+}
+
+.pill-accent {
+  background: linear-gradient(135deg, rgba(248, 206, 112, 0.30), rgba(114, 198, 255, 0.22));
+  border-color: rgba(252, 224, 146, 0.52);
+  color: #fff6dc;
+  text-shadow: 0 0 10px rgba(252, 218, 128, 0.35);
+}
+
+.pill[aria-pressed="true"]#btn-zoom {
+  background: rgba(112, 204, 255, 0.26);
+  border-color: rgba(146, 220, 255, 0.52);
+  color: #eef9ff;
+}
+
+.pill[aria-pressed="false"]#btn-message {
+  color: rgba(190, 202, 224, 0.52);
+}
+
+.loader {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #030612;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-ring {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid rgba(248, 217, 140, 0.22);
+  border-top-color: #f8d98c;
+  border-right-color: #92dcff;
+  animation: spin 1s linear infinite;
+}
+
+.loader-text {
+  font-family: ui-monospace, "SF Mono", Consolas, Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: rgba(248, 232, 192, 0.85);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 420px) {
+  .dedication {
+    padding:
+      calc(env(safe-area-inset-top, 0px) + 12px)
+      12px
+      14px;
+  }
+
+  .hint {
+    font-size: 10.5px;
+  }
+
+  .controls {
+    gap: 4px;
+    padding: 5px;
+  }
+
+  .pill {
+    font-size: 11.5px;
+    padding: 8px 10px;
+  }
+
+  .code-hud {
+    font-size: 9.5px;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 68px);
+  }
+}
+
+@media (min-width: 820px) {
+  .code-hud {
+    left: 26px;
+    bottom: 26px;
+    font-size: 11.5px;
+  }
+
+  .controls {
+    bottom: 24px;
+  }
+}

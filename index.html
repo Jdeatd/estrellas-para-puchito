@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#040714" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Para Puchito &lt;3 · Sin tu luz no tendría guía</title>
+    <meta
+      name="description"
+      content="Sin tu luz no tendría guía — estrellas que explotan con tu nombre y tulipanes de luz que nunca se apagan."
+    />
+
+    <!-- Vista previa para WhatsApp / redes -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content="Para Puchito <3 ✦" />
+    <meta
+      property="og:description"
+      content="Sin tu luz no tendría guía — estrellas que explotan con tu nombre y flores de luz que nunca se apagan."
+    />
+    <meta property="og:image" content="./og-preview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Para Puchito <3 ✦" />
+    <meta
+      name="twitter:description"
+      content="Sin tu luz no tendría guía — estrellas que explotan con tu nombre y flores de luz."
+    />
+    <meta name="twitter:image" content="./og-preview.png" />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <canvas id="bg-canvas" aria-hidden="true"></canvas>
+      <canvas id="glow-canvas" aria-hidden="true"></canvas>
+      <canvas
+        id="bouquet-canvas"
+        role="img"
+        aria-label="Ramo interactivo de tulipanes dorados de luz, papel azul noche y tres mariposas estelares orbitando bajo una constelación de estrellas que forma Puchito <3"
+      ></canvas>
+      <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+      <header id="dedication" class="dedication">
+        <p class="eyebrow">✦ para puchito &lt;3 ✦</p>
+        <h1 class="quote">Sin tu luz no tendría guía</h1>
+        <p id="gesture-hint" class="hint">
+          Toca el cielo para hacer explotar las estrellas · Gira el ramo
+        </p>
+      </header>
+
+      <div id="code-hud" class="code-hud" aria-hidden="true">
+        <div class="hud-name">para puchito &lt;3</div>
+        <div id="hud-metrics" class="hud-meta">rotación 042.0° · luz 0%</div>
+        <div id="hud-letters" class="hud-meta">letras 0 · estrellas ✦</div>
+      </div>
+
+      <nav class="controls" aria-label="Controles del ramo y estrellas">
+        <button id="btn-stars" class="pill pill-accent" type="button">
+          ✦ Estrellas
+        </button>
+        <button id="btn-zoom" class="pill" type="button" aria-pressed="false">
+          Acercar
+        </button>
+        <button id="btn-play" class="pill" type="button" aria-pressed="false">
+          Pausar
+        </button>
+        <button id="btn-message" class="pill" type="button" aria-pressed="true">
+          Mensaje
+        </button>
+      </nav>
+
+      <div id="loader" class="loader" role="status" aria-live="polite">
+        <div class="loader-ring" aria-hidden="true"></div>
+        <p class="loader-text">Encendiendo las estrellas...</p>
+      </div>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
